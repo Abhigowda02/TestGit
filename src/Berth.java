@@ -1,4 +1,54 @@
-package PACKAGE_NAME;
+import java.util.Scanner;
 
 public class Berth {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int position = (n-1)%8 +1;
+        int partner = 0;
+        String type = "";
+        switch (position){
+            case 1:
+                partner = n+3;
+                type = "lb";
+                break;
+            case 2:
+                partner = n+3;
+                type= "mb";
+                break;
+
+            case 3:
+                partner = n+3;
+                type= "ub";
+                break;
+
+            case 4:
+                partner = n-3;
+                type = "lb";
+                break;
+
+            case 5:
+                partner = n-3;
+                type = "mb";
+                break;
+
+            case 6 :
+                partner = n-3;
+                type = "ub";
+                break;
+
+            case 7:
+                partner = n+1;
+                type = "su";
+                break;
+
+            case 8:
+                partner = n-1;
+                type = "sl";
+                break;
+
+        }
+        System.out.println(partner + type);
+    }
 }
